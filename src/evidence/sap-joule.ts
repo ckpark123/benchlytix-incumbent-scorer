@@ -1,0 +1,77 @@
+/**
+ * SAP Joule — incumbent evidence object.
+ * Methodology: addendum v1.0. URL-verified 2026-05-04.
+ */
+
+import type { VendorEvidence } from '../types'
+
+export const sapJoule: VendorEvidence = {
+  slug: 'sap-joule',
+  name: 'SAP Joule',
+  capturedAt: '2026-05-04',
+  methodologyVersion: 'v1.0',
+  analystReasoning: [
+    'SLA: SAP Cloud SLAs vary by service tier. Joule runs on SAP Business Technology Platform with 99.5% default SLA, 99.7-99.9% on premium tiers. Default-tier classification: 99_5_to_99_9 (boundary case #1, conservative).',
+    'Status page: support.sap.com has cloud availability status with historical data.',
+    'Incident history: SAP cloud incidents not as transparently published. Conservative two_or_fewer.',
+    'Changelog: SAP Joule release notes + SAP S/4HANA quarterly cycles.',
+    'Reliability case study: SAP customer studies focus on transformation, not specifically Joule reliability — FALSE.',
+    'Pillar 2: no formal Joule-specific latency benchmark. Streaming docs available. Multi-region BTP edge documented.',
+    'Pillar 3: SAP AI Units pricing model published publicly (per-credit). Joule uses AI Units. Sufficient to estimate is HARD because Joule consumption is not linearly mapped — conservative FALSE. Bundled with S/4HANA Cloud for some customers.',
+    'Pillar 4: canonical 90 (SOC2, ISO, GDPR, HIPAA via SAP Healthcare/Customer Experience offerings, SAP Trust, SAP HackerOne bug bounty).',
+  ].join(' '),
+  reliability: {
+    slaTier: '99_5_to_99_9',
+    slaUrl: 'https://www.sap.com/about/agreements/policies/cloud-services.html',
+    statusPage: 'with_history',
+    statusPageUrl: 'https://www.sap.com/about/trust-center/cloud-service-status.html',
+    incidentHistory: 'two_or_fewer_p1',
+    incidentHistoryUrl: 'https://www.sap.com/about/trust-center/cloud-service-status.html',
+    changelogQuarterlyOrBetter: true,
+    changelogUrl: 'https://help.sap.com/docs/SAP_BUSINESS_TECHNOLOGY_PLATFORM/joule',
+    reliabilityCaseStudy: false,
+    reliabilityCaseStudyUrl: null,
+  },
+  latency: {
+    vendorBenchmark: false,
+    vendorBenchmarkUrl: null,
+    thirdPartyBenchmark: false,
+    thirdPartyBenchmarkUrl: null,
+    streamingDocumented: true,
+    streamingUrl: 'https://help.sap.com/docs/SAP_BUSINESS_TECHNOLOGY_PLATFORM/joule',
+    edgeOrCdn: true,
+    edgeOrCdnUrl: 'https://www.sap.com/products/technology-platform/cloud/data-centers.html',
+    responseTimeSla: false,
+    responseTimeSlaUrl: null,
+    insufficientEvidence: false,
+  },
+  cost: {
+    pricingPubliclyListed: true,
+    pricingUrl: 'https://www.sap.com/products/artificial-intelligence/pricing.html',
+    perActionPricing: true,
+    perActionPricingUrl: 'https://www.sap.com/products/artificial-intelligence/pricing.html',
+    perSeatOnlyPricing: false,
+    sufficientToEstimate100: false,
+    freeTierOrSelfServeTrial: false,
+    freeTierUrl: null,
+    roiCalculatorOrCostCaseStudy: false,
+    roiCaseStudyUrl: null,
+    insufficientEvidence: false,
+  },
+  security: {
+    soc2TypeIICurrent: true,
+    soc2Url: 'https://www.sap.com/about/trust-center/certification-compliance.html',
+    iso27001Current: true,
+    iso27001Url: 'https://www.sap.com/about/trust-center/certification-compliance.html',
+    gdprDpa: true,
+    gdprDpaUrl: 'https://www.sap.com/about/trust-center/agreements/cloud/data-processing-agreements.html',
+    hipaaBaa: true,
+    hipaaBaaUrl: 'https://www.sap.com/about/trust-center/certification-compliance.html',
+    trustCenter: true,
+    trustCenterUrl: 'https://www.sap.com/about/trust-center.html',
+    bugBountyVdp: true,
+    bugBountyVdpUrl: 'https://hackerone.com/sap',
+    publicPentestNamedThirdParty: false,
+    publicPentestUrl: null,
+  },
+}

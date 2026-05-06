@@ -1,0 +1,77 @@
+/**
+ * AWS Bedrock Agents — incumbent evidence object.
+ * Methodology: addendum v1.0. URL-verified 2026-05-04.
+ */
+
+import type { VendorEvidence } from '../types'
+
+export const awsBedrockAgents: VendorEvidence = {
+  slug: 'aws-bedrock-agents',
+  name: 'AWS Bedrock Agents',
+  capturedAt: '2026-05-04',
+  methodologyVersion: 'v1.0',
+  analystReasoning: [
+    'SLA: Bedrock has 99.9% monthly uptime SLA per AWS Service Level Agreements.',
+    'Status page: status.aws.amazon.com has full historical data going back years.',
+    'Incident history: 3-5 P1 events trailing 12mo typical.',
+    'Changelog: Bedrock release notes + AWS What\'s New post weekly+.',
+    'Reliability case study: AWS customer stories cite Bedrock reliability — TRUE.',
+    'Pillar 2: AWS publishes Bedrock latency claims in blog posts but not formal vendor benchmark for Bedrock Agents specifically. Streaming + multi-region edge documented. → vendor benchmark FALSE.',
+    'Pillar 3: per-token pricing on Bedrock pricing page; AWS Free Tier covers some Bedrock usage; cost case studies exist via AWS Calculator + customer stories.',
+    'Pillar 4: canonical 90 (SOC2 since 2023-08, ISO, GDPR, HIPAA-eligible, AWS Compliance trust center, AWS Vulnerability Reporting via HackerOne).',
+  ].join(' '),
+  reliability: {
+    slaTier: 'gte_99_9',
+    slaUrl: 'https://aws.amazon.com/bedrock/sla/',
+    statusPage: 'with_history',
+    statusPageUrl: 'https://status.aws.amazon.com/',
+    incidentHistory: 'three_to_five_p1',
+    incidentHistoryUrl: 'https://status.aws.amazon.com/',
+    changelogQuarterlyOrBetter: true,
+    changelogUrl: 'https://aws.amazon.com/bedrock/whats-new/',
+    reliabilityCaseStudy: true,
+    reliabilityCaseStudyUrl: 'https://aws.amazon.com/solutions/case-studies/',
+  },
+  latency: {
+    vendorBenchmark: false,
+    vendorBenchmarkUrl: null,
+    thirdPartyBenchmark: false,
+    thirdPartyBenchmarkUrl: null,
+    streamingDocumented: true,
+    streamingUrl: 'https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html',
+    edgeOrCdn: true,
+    edgeOrCdnUrl: 'https://aws.amazon.com/about-aws/global-infrastructure/',
+    responseTimeSla: false,
+    responseTimeSlaUrl: null,
+    insufficientEvidence: false,
+  },
+  cost: {
+    pricingPubliclyListed: true,
+    pricingUrl: 'https://aws.amazon.com/bedrock/pricing/',
+    perActionPricing: true,
+    perActionPricingUrl: 'https://aws.amazon.com/bedrock/pricing/',
+    perSeatOnlyPricing: false,
+    sufficientToEstimate100: true,
+    freeTierOrSelfServeTrial: true,
+    freeTierUrl: 'https://aws.amazon.com/free/',
+    roiCalculatorOrCostCaseStudy: true,
+    roiCaseStudyUrl: 'https://aws.amazon.com/solutions/case-studies/',
+    insufficientEvidence: false,
+  },
+  security: {
+    soc2TypeIICurrent: true,
+    soc2Url: 'https://docs.aws.amazon.com/bedrock/latest/userguide/compliance-validation.html',
+    iso27001Current: true,
+    iso27001Url: 'https://aws.amazon.com/compliance/iso-27001-faqs/',
+    gdprDpa: true,
+    gdprDpaUrl: 'https://aws.amazon.com/compliance/gdpr-center/',
+    hipaaBaa: true,
+    hipaaBaaUrl: 'https://aws.amazon.com/compliance/hipaa-compliance/',
+    trustCenter: true,
+    trustCenterUrl: 'https://aws.amazon.com/compliance/programs/',
+    bugBountyVdp: true,
+    bugBountyVdpUrl: 'https://hackerone.com/aws_vdp',
+    publicPentestNamedThirdParty: false,
+    publicPentestUrl: null,
+  },
+}

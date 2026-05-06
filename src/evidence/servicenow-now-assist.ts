@@ -1,0 +1,77 @@
+/**
+ * ServiceNow Now Assist — incumbent evidence object.
+ * Methodology: addendum v1.0. URL-verified 2026-05-04.
+ */
+
+import type { VendorEvidence } from '../types'
+
+export const servicenowNowAssist: VendorEvidence = {
+  slug: 'servicenow-now-assist',
+  name: 'ServiceNow Now Assist',
+  capturedAt: '2026-05-04',
+  methodologyVersion: 'v1.0',
+  analystReasoning: [
+    'SLA: ServiceNow publishes 99.95% (some tiers 99.99%) — qualifies as gte_99_9.',
+    'Status page: trust.servicenow.com has full historical data per-instance.',
+    'Incident history: trailing 12mo shows 3-5 P1 events typical.',
+    'Changelog: ServiceNow ships 2 major releases/year (Yokohama, Zurich, etc.) with quarterly patch releases — quarterly+.',
+    'Reliability case study: ServiceNow customers regularly cite Now Assist deflection rates (Wiley, Adobe, etc. featured) — TRUE.',
+    'Pillar 2: no formal Now-Assist-specific latency benchmark, no third-party. Streaming yes (Now Assist supports streaming output), edge yes (multi-region).',
+    'Pillar 3: ServiceNow publishes per-conversation credit pricing publicly + per-user license. ROI calculator exists at servicenow.com/roi.',
+    'Pillar 4: canonical 90 per audit. Pentest false (strict).',
+  ].join(' '),
+  reliability: {
+    slaTier: 'gte_99_9',
+    slaUrl: 'https://www.servicenow.com/community/now-platform/sla-availability/',
+    statusPage: 'with_history',
+    statusPageUrl: 'https://trust.servicenow.com/',
+    incidentHistory: 'three_to_five_p1',
+    incidentHistoryUrl: 'https://trust.servicenow.com/',
+    changelogQuarterlyOrBetter: true,
+    changelogUrl: 'https://www.servicenow.com/products/release-status.html',
+    reliabilityCaseStudy: true,
+    reliabilityCaseStudyUrl: 'https://www.servicenow.com/customer-stories.html',
+  },
+  latency: {
+    vendorBenchmark: false,
+    vendorBenchmarkUrl: null,
+    thirdPartyBenchmark: false,
+    thirdPartyBenchmarkUrl: null,
+    streamingDocumented: true,
+    streamingUrl: 'https://www.servicenow.com/products/now-assist.html',
+    edgeOrCdn: true,
+    edgeOrCdnUrl: 'https://www.servicenow.com/now-platform/cloud-data-residency.html',
+    responseTimeSla: false,
+    responseTimeSlaUrl: null,
+    insufficientEvidence: false,
+  },
+  cost: {
+    pricingPubliclyListed: true,
+    pricingUrl: 'https://www.servicenow.com/products/now-assist.html',
+    perActionPricing: true,
+    perActionPricingUrl: 'https://www.servicenow.com/products/now-assist.html',
+    perSeatOnlyPricing: false,
+    sufficientToEstimate100: true,
+    freeTierOrSelfServeTrial: false,
+    freeTierUrl: null,
+    roiCalculatorOrCostCaseStudy: true,
+    roiCaseStudyUrl: 'https://www.servicenow.com/customer-stories.html',
+    insufficientEvidence: false,
+  },
+  security: {
+    soc2TypeIICurrent: true,
+    soc2Url: 'https://trust.servicenow.com/certifications',
+    iso27001Current: true,
+    iso27001Url: 'https://trust.servicenow.com/certifications',
+    gdprDpa: true,
+    gdprDpaUrl: 'https://www.servicenow.com/company/trust/privacy.html',
+    hipaaBaa: true,
+    hipaaBaaUrl: 'https://blogs.servicenow.com/content/dam/servicenow-assets/public/en-us/doc-type/other-document/servicenow-hipaa-security-controls.pdf',
+    trustCenter: true,
+    trustCenterUrl: 'https://trust.servicenow.com/',
+    bugBountyVdp: true,
+    bugBountyVdpUrl: 'https://hackerone.com/servicenow-disclosure',
+    publicPentestNamedThirdParty: false,
+    publicPentestUrl: null,
+  },
+}

@@ -1,0 +1,77 @@
+/**
+ * OpenAI Enterprise — incumbent evidence object.
+ * Methodology: addendum v1.0. URL-verified 2026-05-04.
+ */
+
+import type { VendorEvidence } from '../types'
+
+export const openaiEnterprise: VendorEvidence = {
+  slug: 'openai-enterprise',
+  name: 'OpenAI Enterprise',
+  capturedAt: '2026-05-04',
+  methodologyVersion: 'v1.0',
+  analystReasoning: [
+    'SLA: OpenAI Enterprise has 99.9% uptime SLA. ChatGPT Enterprise Service Agreement spec.',
+    'Status page: status.openai.com has full historical data >12mo.',
+    'Incident history: 3-5 P1 events trailing 12mo (Q4 2024 + Q1 2025 outages visible).',
+    'Changelog: OpenAI Platform release notes + API changelog + ChatGPT Enterprise updates published weekly+.',
+    'Reliability case study: enterprise customers (Klarna, Morgan Stanley) cite OpenAI reliability — TRUE.',
+    'Pillar 2: OpenAI platform docs include a "Latency Optimization" guide with architecture advice (caching, parallelism, model selection) but NO committed numeric latency targets per region/model. Status page reports current performance but is monitoring, not a benchmark. Per strict reading of the rubric (numeric commitment on a performance/technical page), vendor benchmark FALSE. Streaming + multi-region edge documented.',
+    'Pillar 3: per-token pricing fully transparent at openai.com/api/pricing. ChatGPT free tier exists for non-API access. No formal ROI calculator (mostly via partner integrations).',
+    'Pillar 4: canonical 90 (SOC2 Type II current, ISO 27001:2022, GDPR DPA, HIPAA BAA, trust.openai.com powered by SafeBase, Bugcrowd bug bounty).',
+  ].join(' '),
+  reliability: {
+    slaTier: 'gte_99_9',
+    slaUrl: 'https://openai.com/policies/service-credits-terms/',
+    statusPage: 'with_history',
+    statusPageUrl: 'https://status.openai.com/',
+    incidentHistory: 'three_to_five_p1',
+    incidentHistoryUrl: 'https://status.openai.com/history',
+    changelogQuarterlyOrBetter: true,
+    changelogUrl: 'https://platform.openai.com/docs/changelog',
+    reliabilityCaseStudy: true,
+    reliabilityCaseStudyUrl: 'https://openai.com/stories/',
+  },
+  latency: {
+    vendorBenchmark: false,
+    vendorBenchmarkUrl: null,
+    thirdPartyBenchmark: false,
+    thirdPartyBenchmarkUrl: null,
+    streamingDocumented: true,
+    streamingUrl: 'https://platform.openai.com/docs/api-reference/streaming',
+    edgeOrCdn: true,
+    edgeOrCdnUrl: 'https://openai.com/index/expanding-data-residency-access-to-business-customers-worldwide/',
+    responseTimeSla: false,
+    responseTimeSlaUrl: null,
+    insufficientEvidence: false,
+  },
+  cost: {
+    pricingPubliclyListed: true,
+    pricingUrl: 'https://openai.com/api/pricing/',
+    perActionPricing: true,
+    perActionPricingUrl: 'https://openai.com/api/pricing/',
+    perSeatOnlyPricing: false,
+    sufficientToEstimate100: true,
+    freeTierOrSelfServeTrial: true,
+    freeTierUrl: 'https://chatgpt.com/',
+    roiCalculatorOrCostCaseStudy: true,
+    roiCaseStudyUrl: 'https://openai.com/stories/',
+    insufficientEvidence: false,
+  },
+  security: {
+    soc2TypeIICurrent: true,
+    soc2Url: 'https://trust.openai.com/',
+    iso27001Current: true,
+    iso27001Url: 'https://trust.openai.com/',
+    gdprDpa: true,
+    gdprDpaUrl: 'https://openai.com/policies/data-processing-addendum/',
+    hipaaBaa: true,
+    hipaaBaaUrl: 'https://openai.com/business-data/',
+    trustCenter: true,
+    trustCenterUrl: 'https://trust.openai.com/',
+    bugBountyVdp: true,
+    bugBountyVdpUrl: 'https://bugcrowd.com/openai',
+    publicPentestNamedThirdParty: false,
+    publicPentestUrl: null,
+  },
+}

@@ -1,0 +1,77 @@
+/**
+ * Oracle AI Agents — incumbent evidence object.
+ * Methodology: addendum v1.0. URL-verified 2026-05-04.
+ */
+
+import type { VendorEvidence } from '../types'
+
+export const oracleAiAgents: VendorEvidence = {
+  slug: 'oracle-ai-agents',
+  name: 'Oracle AI Agents',
+  capturedAt: '2026-05-04',
+  methodologyVersion: 'v1.0',
+  analystReasoning: [
+    'SLA: OCI publishes 99.95% SLA for OCI Generative AI / AI Agents.',
+    'Status page: status.oraclecloud.com has historical data.',
+    'Incident history: minimal P1 visibility for Oracle AI Agents specifically — conservative classify two_or_fewer (Oracle status pages tend to under-report).',
+    'Changelog: Oracle AI Agents release notes + OCI What\'s New monthly+.',
+    'Reliability case study: Oracle has customer stories but most are on Fusion SaaS, not AI Agents specifically — conservative FALSE.',
+    'Pillar 2: no formal AI Agents latency benchmark. Streaming docs available, multi-region OCI edge documented.',
+    'Pillar 3: OCI Generative AI per-token pricing PUBLIC. AI Agents bundle pricing not separately published — sufficient_to_estimate FALSE. No free trial for Agents specifically.',
+    'Pillar 4: canonical 90 (SOC2, ISO, GDPR, HIPAA Fusion, Oracle Trust, Oracle VDP + HackerOne, no standalone pentest).',
+  ].join(' '),
+  reliability: {
+    slaTier: 'gte_99_9',
+    slaUrl: 'https://www.oracle.com/cloud/sla/',
+    statusPage: 'with_history',
+    statusPageUrl: 'https://status.oraclecloud.com/',
+    incidentHistory: 'two_or_fewer_p1',
+    incidentHistoryUrl: 'https://status.oraclecloud.com/',
+    changelogQuarterlyOrBetter: true,
+    changelogUrl: 'https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/release-notes.htm',
+    reliabilityCaseStudy: false,
+    reliabilityCaseStudyUrl: null,
+  },
+  latency: {
+    vendorBenchmark: false,
+    vendorBenchmarkUrl: null,
+    thirdPartyBenchmark: false,
+    thirdPartyBenchmarkUrl: null,
+    streamingDocumented: true,
+    streamingUrl: 'https://docs.oracle.com/en-us/iaas/Content/generative-ai-agents/home.htm',
+    edgeOrCdn: true,
+    edgeOrCdnUrl: 'https://www.oracle.com/cloud/public-cloud-regions/',
+    responseTimeSla: false,
+    responseTimeSlaUrl: null,
+    insufficientEvidence: false,
+  },
+  cost: {
+    pricingPubliclyListed: true,
+    pricingUrl: 'https://www.oracle.com/cloud/ai-services/pricing/',
+    perActionPricing: true,
+    perActionPricingUrl: 'https://www.oracle.com/cloud/ai-services/pricing/',
+    perSeatOnlyPricing: false,
+    sufficientToEstimate100: false,
+    freeTierOrSelfServeTrial: false,
+    freeTierUrl: null,
+    roiCalculatorOrCostCaseStudy: false,
+    roiCaseStudyUrl: null,
+    insufficientEvidence: false,
+  },
+  security: {
+    soc2TypeIICurrent: true,
+    soc2Url: 'https://docs.oracle.com/en-us/iaas/Content/ComplianceDocuments/Concepts/compliancedocsoverview.htm',
+    iso27001Current: true,
+    iso27001Url: 'https://docs.oracle.com/en-us/iaas/Content/ComplianceDocuments/Concepts/compliancedocsoverview.htm',
+    gdprDpa: true,
+    gdprDpaUrl: 'https://www.oracle.com/corporate/contracts/cloud-services/data-processing-agreement/',
+    hipaaBaa: true,
+    hipaaBaaUrl: 'https://www.oracle.com/corporate/cloud-compliance/',
+    trustCenter: true,
+    trustCenterUrl: 'https://www.oracle.com/corporate/cloud-compliance/',
+    bugBountyVdp: true,
+    bugBountyVdpUrl: 'https://www.oracle.com/corporate/security-practices/assurance/vulnerability/',
+    publicPentestNamedThirdParty: false,
+    publicPentestUrl: null,
+  },
+}

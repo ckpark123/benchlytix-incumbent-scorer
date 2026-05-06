@@ -1,0 +1,59 @@
+{
+  "name": "benchlytix-incumbent-scorer",
+  "version": "0.1.0",
+  "description": "Canonical 4-pillar Public-Evidence Proxy scorer for enterprise AI vendors. Used in production by BenchLytix.",
+  "keywords": [
+    "benchlytix",
+    "ai-agents",
+    "scoring",
+    "evaluation",
+    "enterprise-ai"
+  ],
+  "license": "MIT",
+  "author": "BenchLytix <support@benchlytix.com>",
+  "homepage": "https://benchlytix.com/docs/open-source",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ckpark123/benchlytix-incumbent-scorer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckpark123/benchlytix-incumbent-scorer/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./evidence": {
+      "types": "./dist/evidence/index.d.ts",
+      "import": "./dist/evidence/index.js",
+      "require": "./dist/evidence/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup src/canonical-scorer.ts src/evidence/index.ts --format esm,cjs --dts --clean",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0"
+  },
+  "_publishNote": "Pre-publish: verify src/evidence/index.ts exists (re-export barrel). If missing, copy from lib/incumbent/evidence/index.ts."
+}

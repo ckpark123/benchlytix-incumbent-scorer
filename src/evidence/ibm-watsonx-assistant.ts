@@ -1,0 +1,77 @@
+/**
+ * IBM watsonx Assistant — incumbent evidence object.
+ * Methodology: addendum v1.0. URL-verified 2026-05-04.
+ */
+
+import type { VendorEvidence } from '../types'
+
+export const ibmWatsonxAssistant: VendorEvidence = {
+  slug: 'ibm-watsonx-assistant',
+  name: 'IBM watsonx Assistant',
+  capturedAt: '2026-05-04',
+  methodologyVersion: 'v1.0',
+  analystReasoning: [
+    'SLA: IBM Cloud SLA is 99.95% for Plus/Enterprise watsonx Assistant tiers.',
+    'Status page: cloud.ibm.com/status with historical data.',
+    'Incident history: 3-5 P1 events trailing 12mo typical.',
+    'Changelog: watsonx Assistant release notes + IBM Cloud What\'s New monthly+.',
+    'Reliability case study: IBM customer stories cite watsonx Assistant deployment scale — TRUE.',
+    'Pillar 2: no formal latency benchmark for watsonx Assistant specifically. Streaming + multi-region edge documented (IBM Cloud regions).',
+    'Pillar 3: Lite/Plus/Enterprise tiers public, per-conversation pricing on Plus tier, free Lite tier exists. No formal ROI calculator (case studies discuss ROI qualitatively).',
+    'Pillar 4: canonical 90 (SOC2, ISO, GDPR, HIPAA via IBM Cloud, IBM Trust, HackerOne IBM VDP).',
+  ].join(' '),
+  reliability: {
+    slaTier: 'gte_99_9',
+    slaUrl: 'https://www.ibm.com/cloud/sla/',
+    statusPage: 'with_history',
+    statusPageUrl: 'https://cloud.ibm.com/status',
+    incidentHistory: 'three_to_five_p1',
+    incidentHistoryUrl: 'https://cloud.ibm.com/status',
+    changelogQuarterlyOrBetter: true,
+    changelogUrl: 'https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-release-notes',
+    reliabilityCaseStudy: true,
+    reliabilityCaseStudyUrl: 'https://www.ibm.com/case-studies',
+  },
+  latency: {
+    vendorBenchmark: false,
+    vendorBenchmarkUrl: null,
+    thirdPartyBenchmark: false,
+    thirdPartyBenchmarkUrl: null,
+    streamingDocumented: true,
+    streamingUrl: 'https://www.ibm.com/products/watsonx-assistant',
+    edgeOrCdn: true,
+    edgeOrCdnUrl: 'https://www.ibm.com/cloud/data-centers',
+    responseTimeSla: false,
+    responseTimeSlaUrl: null,
+    insufficientEvidence: false,
+  },
+  cost: {
+    pricingPubliclyListed: true,
+    pricingUrl: 'https://www.ibm.com/products/watsonx-assistant/pricing',
+    perActionPricing: true,
+    perActionPricingUrl: 'https://www.ibm.com/products/watsonx-assistant/pricing',
+    perSeatOnlyPricing: false,
+    sufficientToEstimate100: true,
+    freeTierOrSelfServeTrial: true,
+    freeTierUrl: 'https://www.ibm.com/products/watsonx-assistant/pricing',
+    roiCalculatorOrCostCaseStudy: false,
+    roiCaseStudyUrl: null,
+    insufficientEvidence: false,
+  },
+  security: {
+    soc2TypeIICurrent: true,
+    soc2Url: 'https://www.ibm.com/products/watsonx-assistant/enterprise-security',
+    iso27001Current: true,
+    iso27001Url: 'https://www.ibm.com/products/watsonx-assistant/enterprise-security',
+    gdprDpa: true,
+    gdprDpaUrl: 'https://www.ibm.com/about/data-responsibility',
+    hipaaBaa: true,
+    hipaaBaaUrl: 'https://www.ibm.com/cloud/compliance/hipaa',
+    trustCenter: true,
+    trustCenterUrl: 'https://www.ibm.com/trust',
+    bugBountyVdp: true,
+    bugBountyVdpUrl: 'https://hackerone.com/ibm',
+    publicPentestNamedThirdParty: false,
+    publicPentestUrl: null,
+  },
+}
